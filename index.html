@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BDS study library</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c0f1a);--ink:light-dark(#35122b,#fbeaf0);--soft:light-dark(#75566c,#c9a9bd);--gum:light-dark(#f7b9b2,#5b2438);--gum2:light-dark(#fde6e2,#2e1828);--line:light-dark(#ecd3d3,#4b2c43);--btn:light-dark(#35122b,#fbd3cd);--btnink:light-dark(#ffffff,#35122b);--sym:light-dark(#c8371f,#ff8c73);--par:light-dark(#08767a,#5fd0cf);--ok:light-dark(#08767a,#5fd0cf);--tooth:light-dark(#fffdf8,#f3e6e6)}
@@ -26,7 +30,7 @@ input,select{font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;borde
 #lmsg{min-height:1.6em;margin:14px 0 0}#lmsg.bad{color:var(--sym);font-weight:600}
 #foot{border-top:1px solid var(--line);padding:22px max(5vw,16px) 90px}#pwf{margin-top:8px}
 </style>
-<div id="gate"><div class="card0"><h1>BDS study library</h1>
+<div id="gate"><div class="card0"><img src="icon.svg" alt="" width="60" height="60" style="display:block;margin-bottom:16px"><h1>BDS study library</h1>
 <form id="lform"><div id="login"><p id="lh"></p><label for="lem">Email</label><input id="lem" type="email" autocomplete="username" required><label for="lpw">Password</label><input id="lpw" type="password" required><div id="codef"><label for="lco">Invite code</label><input id="lco" autocomplete="off" autocapitalize="characters"></div><button class="main" id="lgo"></button><button type="button" id="swap"></button><p class="small" id="forgot">Forgot your password? Ask the person who invited you.</p></div></form>
 <form id="askf"><div id="ask" hidden><p>You are signed in as <b id="askme"></b>. One more thing: your invite code.</p><label for="ask2">Invite code</label><input id="ask2" autocomplete="off" autocapitalize="characters" required><button class="main" id="askgo">Open the library</button><button type="button" id="askout">Sign out</button></div></form>
 <p id="wait" hidden>Opening your lessons…</p><p id="lmsg" role="alert"></p></div></div>
@@ -38,7 +42,7 @@ header .in{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}header a{
 header a.logo{font:700 20px Gabarito,sans-serif;margin-right:auto}#sync{width:auto}
 .pill{background:var(--btn);color:var(--btnink);border-radius:20px;padding:0 9px;margin-left:7px;font-size:14px;line-height:24px}
 </style>
-<header><div class="in"><a class="logo" href="#home">BDS study library</a><a href="#home">Library</a><a href="#review">Review<span class="pill" id="n">0</span></a><span class="small" id="sync">Loading progress…</span></div></header>
+<header><div class="in"><a class="logo" href="#home"><img src="icon.svg" alt="" width="30" height="30" style="margin-right:10px">BDS study library</a><a href="#home">Library</a><a href="#review">Review<span class="pill" id="n">0</span></a><span class="small" id="sync">Loading progress…</span></div></header>
 <style>
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}.hero svg{width:100%;display:block}.hero path{fill:var(--gum);stroke:light-dark(#d98a86,#8a4560);stroke-width:1.5}.hero path.on{fill:var(--tooth)}
 .big{font:700 clamp(56px,10vw,96px)/1 Gabarito,sans-serif}
