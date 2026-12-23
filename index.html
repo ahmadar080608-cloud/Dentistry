@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDS study library</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c0f1a);--ink:light-dark(#35122b,#fbeaf0);--soft:light-dark(#75566c,#c9a9bd);--gum:light-dark(#f7b9b2,#5b2438);--gum2:light-dark(#fde6e2,#2e1828);--line:light-dark(#ecd3d3,#4b2c43);--btn:light-dark(#35122b,#fbd3cd);--btnink:light-dark(#ffffff,#35122b);--sym:light-dark(#c8371f,#ff8c73);--par:light-dark(#08767a,#5fd0cf);--ok:light-dark(#08767a,#5fd0cf);--tooth:light-dark(#fffdf8,#f3e6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}p{margin:.6em 0;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.gum{background:var(--gum)}.pale{background:var(--gum2)}
+button,.btn{font:600 16px/1.2 Figtree,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--btn);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.main,.btn.main{background:var(--btn);color:var(--btnink)}button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--par);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}a{color:inherit}.small{font-size:14px;color:var(--soft)}
+input,select{font:16px Figtree,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+[hidden]{display:none!important}#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--gum)}
+#gate .card0{background:var(--bg);border-radius:20px;padding:clamp(24px,6vw,44px);width:min(100%,430px)}#gate h1{font-size:34px}
+#gate label,#pwf label{display:block;font-weight:600;margin:16px 0 6px}#gate input{width:100%}#gate button{width:100%;margin-top:12px;justify-content:center}#gate button.main{margin-top:22px}
+#lmsg{min-height:1.6em;margin:14px 0 0}#lmsg.bad{color:var(--sym);font-weight:600}
+#foot{border-top:1px solid var(--line);padding:22px max(5vw,16px) 90px}#pwf{margin-top:8px}
+</style>
+<div id="gate"><div class="card0"><h1>BDS study library</h1>
+<form id="lform"><div id="login"><p id="lh"></p><label for="lem">Email</label><input id="lem" type="email" autocomplete="username" required><label for="lpw">Password</label><input id="lpw" type="password" required><div id="codef"><label for="lco">Invite code</label><input id="lco" autocomplete="off" autocapitalize="characters"></div><button class="main" id="lgo"></button><button type="button" id="swap"></button><p class="small" id="forgot">Forgot your password? Ask the person who invited you.</p></div></form>
+<form id="askf"><div id="ask" hidden><p>You are signed in as <b id="askme"></b>. One more thing: your invite code.</p><label for="ask2">Invite code</label><input id="ask2" autocomplete="off" autocapitalize="characters" required><button class="main" id="askgo">Open the library</button><button type="button" id="askout">Sign out</button></div></form>
+<p id="wait" hidden>Opening your lessons…</p><p id="lmsg" role="alert"></p></div></div>
+<div id="app" hidden>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+header .in{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}header a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+header a.logo{font:700 20px Gabarito,sans-serif;margin-right:auto}#sync{width:auto}
+.pill{background:var(--btn);color:var(--btnink);border-radius:20px;padding:0 9px;margin-left:7px;font-size:14px;line-height:24px}
+</style>
+<header><div class="in"><a class="logo" href="#home">BDS study library</a><a href="#home">Library</a><a href="#review">Review<span class="pill" id="n">0</span></a><span class="small" id="sync">Loading progress…</span></div></header>
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}.hero svg{width:100%;display:block}.hero path{fill:var(--gum);stroke:light-dark(#d98a86,#8a4560);stroke-width:1.5}.hero path.on{fill:var(--tooth)}
+.big{font:700 clamp(56px,10vw,96px)/1 Gabarito,sans-serif}
+.shelf{margin-top:36px}.shelf ul{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:0 24px}
+.shelf li{border-top:1px solid var(--line);padding:12px 0;color:var(--soft)}.shelf li.has{color:var(--ink)}.shelf li a{font-weight:600;display:block;min-height:28px}
+.hit{border-top:1px solid var(--line);padding:12px 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.tabs a{flex:none}@media(max-width:600px){.tabs a{padding:10px 13px}}
+.sess{max-width:720px;margin:auto}.card{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);min-height:260px;margin:14px 0}
+.card h2{font-size:clamp(22px,3.4vw,28px)}.card ul{padding-left:20px;margin:16px 0 0}.card li{margin:7px 0}
+.bar{height:8px;border-radius:9px;background:var(--gum);overflow:hidden}.bar i{display:block;height:100%;background:var(--btn)}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.g button{flex-direction:column;padding:8px 4px}.g small{font-weight:400;font-size:13px}
+.opt{display:grid;gap:9px;margin-top:18px}.opt button{justify-content:flex-start;text-align:left;font-weight:500;border-color:var(--line)}.opt .yes{border-color:var(--ok);background:light-dark(#dcf3f1,#123c40)}.opt .no{border-color:var(--sym);background:light-dark(#fde2dc,#4a1c18)}.opt button:disabled{opacity:1}
+details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}details ul{margin:0 0 12px;padding-left:22px}
+</style>
+<main id="m"></main>
+<style>
+.term{display:inline;min-height:0;padding:0;border:0;border-bottom:2px dotted var(--par);border-radius:0;font:inherit;color:inherit;background:none;text-align:inherit}
+#def{position:fixed;z-index:9;left:max(12px,calc(50% - 280px));right:max(12px,calc(50% - 280px));bottom:max(14px,env(safe-area-inset-bottom));background:var(--btn);color:var(--btnink);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:start}#def[hidden]{display:none}#def b{font:700 19px Gabarito,sans-serif;display:block}#def div{flex:1}#def button{border-color:currentColor;color:inherit}
+</style>
+<aside id="def" role="status" hidden><div><b></b><span></span></div><button id="defx">Close</button></aside>
+</div>
+<footer id="foot" hidden><div class="in"><div class="row"><span class="small">Signed in as <span id="me"></span></span><button id="pwb">Change password</button><button id="out">Sign out</button></div>
+<form id="pwf" hidden><label for="npw">New password</label><div class="row"><input id="npw" type="password" autocomplete="new-password" minlength="10"><button class="main">Save</button><span class="small" id="pmsg" role="status"></span></div></form></div></footer>
+<script src="config.js"></script>
+<script src="login.js"></script>
+</body></html>
