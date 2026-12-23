@@ -1,7 +1,7 @@
 // Login, lesson loading and progress sync for the BDS study library.
 // This file is public and holds nothing secret. Supabase decides who may read the lessons.
 (() => {
-  const C = window.BDS_CONFIG || {}, URL0 = (C.url || '').trim().replace(/\/+$/, ''), KEY = (C.key || '').trim();
+  const C = window.BDS_CONFIG || {}, URL0 = (C.url || '').trim().replace(/\/(rest|auth|storage)\/v1.*$/, '').replace(/\/+$/, ''), KEY = (C.key || '').trim();
   const $ = id => document.getElementById(id), SKEY = 'bds-session', PKEY = 'bds-progress', WHO = 'bds-user';
   const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch {} } };
   let S = null; try { S = JSON.parse(store.get(SKEY)) } catch {}
