@@ -42,6 +42,18 @@
     doc: p => ({ set: v => api('/rest/v1/progress?on_conflict=email,k', { method: 'POST', body: { k: p.split('/').pop(), v }, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, text: true }) })
   };
 
+  // The Ask box. Answers come from the "ask" function in Supabase. If that isn't set up, the button stays hidden.
+  let asker; const sample = () => asker ??= (async () => {
+    try { if (!(await api('/functions/v1/ask'))?.ready) return null } catch { asker = null; return null }
+    const f = async (messages, o = {}) => {
+      const go = async force => { const t = await token(force), r = await fetch(URL0 + '/functions/v1/ask', { method: 'POST', signal: o.signal, headers: { apikey: KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) }); return [r.status, await r.json().catch(() => ({}))] };
+      let [st, j] = await go(); if (st === 401) [st, j] = await go(true);
+      if (st !== 200) throw { code: j.code || 'failed' };
+      return j;
+    };
+    f.site = true; return f;
+  })();
+
   const show = id => { for (const x of ['login', 'ask', 'wait']) $(x).hidden = x !== id };
   let up = false, code0 = '';
   // An invite link looks like .../#join=CODE. Fill the code in and tidy the address.
@@ -55,7 +67,7 @@
       const code = await api('/storage/v1/object/authenticated/lessons/lessons.js', { text: true });
       // Someone else used this browser: don't mix their progress with this person's.
       const w = store.get(WHO); if (w && w !== S.email) store.set(PKEY, null); store.set(WHO, S.email);
-      window.claude = { use: async n => n === 'db' ? db : { id: async () => S.email } };
+      window.claude = { use: async n => n === 'db' ? db : n === 'sample' ? sample() : { id: async () => S.email } };
       $('gate').remove(); $('app').hidden = false; $('foot').hidden = false; $('me').textContent = S.email;
       const s = document.createElement('script'); s.textContent = code; document.body.append(s);
     } catch (e) {
